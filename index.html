@@ -964,3 +964,142 @@
   </div>
 
   <div class="toast" id="toast">Copied almarix.shop to clipboard!</div>
+  <script>
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Project Category Filters
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Poetry Language Switcher
+    const poetryTabs = document.querySelectorAll('.poetry-tab');
+    const poetryContents = document.querySelectorAll('.poetry-content');
+
+    poetryTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        poetryTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const lang = tab.dataset.lang;
+
+        poetryContents.forEach(block => {
+          block.classList.toggle('active', block.dataset.lang === lang);
+        });
+      });
+    });
+
+    // Modal Data & Controls
+    const projectDetails = {
+      almarix: {
+        badge: 'Official Domain • almarix.shop',
+        title: 'AlmariX.shop — Personal & Brand Hub',
+        desc: 'Founded by M. Awais Qarni to establish a unified digital identity on almarix.shop, showcasing creative media, academic milestones, and future digital ventures.',
+        highlights: [
+          'Central hub connecting social channels, creative work, and personal profile.',
+          'Built with fast, lightweight architecture for instant mobile & desktop loading.',
+          'Designed to scale into future digital products and creator collaborations.'
+        ]
+      },
+      sanp: {
+        badge: 'Facebook Page • Viral AI Reels',
+        title: 'Shararti Sanp — Growth Breakdown',
+        desc: 'A dedicated 9:16 vertical AI animal comedy page tailored for Meta Content Monetization and high organic retention.',
+        highlights: [
+          'Surpassed 76,000+ views on a single Reel within the first 5 uploads.',
+          'Features anthropomorphic characters (snakes, monkeys, white lions, camels) with relatable Punjabi, Saraiki & Urdu humor.',
+          'Built around 100% original self-voiced audio and AI Info transparency.'
+        ]
+      },
+      tiktok: {
+        badge: 'TikTok • @Funnyvideos8zero4',
+        title: 'Funnyvideos8zero4 — Short-Form Comedy',
+        desc: 'Vertical comedy feed focused on punchy visual hooks, animal character reactions, and local dialect storytelling.',
+        highlights: [
+          'Optimized for 9:16 mobile viewing with immediate first-2-second visual hooks.',
+          'Cross-tested comedic scripts across regional Pakistani audiences.'
+        ]
+      },
+      pipeline: {
+        badge: 'Creative Tech Stack',
+        title: 'AI Video & Lip-Sync Production Workflow',
+        desc: 'A structured, trial-and-error refined pipeline combining generative AI visuals with authentic human voice acting.',
+        highlights: [
+          'Scene & character generation in Google Flow at 1080p (9:16 vertical).',
+          'Lip-sync alignment paired with original recorded Punjabi/Urdu dialogues.',
+          'Final sound balancing, pacing cuts, and export in CapCut.'
+        ]
+      }
+    };
+
+    const modal = document.getElementById('projectModal');
+    const modalBadge = document.getElementById('modalBadge');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalHighlights = document.getElementById('modalHighlights');
+    const closeModal = document.getElementById('closeModal');
+
+    document.querySelectorAll('.open-modal-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = projectDetails[btn.dataset.project];
+        if (!item) return;
+        modalBadge.textContent = item.badge;
+        modalTitle.textContent = item.title;
+        modalDesc.textContent = item.desc;
+        modalHighlights.innerHTML = item.highlights.map(point => `<li>${point}</li>`).join('');
+        modal.classList.add('open');
+      });
+    });
+
+    closeModal.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    // Copy Domain Link Toast
+    const copyDomainBtn = document.getElementById('copyDomainBtn');
+    const toast = document.getElementById('toast');
+
+    copyDomainBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('https://almarix.shop');
+      } catch (err) {
+        // Fallback if clipboard permission is restricted
+      }
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    });
+
+    // Contact Form Handler
+    const contactForm = document.getElementById('contactForm');
+    const formFeedback = document.getElementById('formFeedback');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const topic = document.getElementById('senderTopic').value;
+      formFeedback.textContent = `Shukriya ${name}! Aapka "${topic}" message record ho gaya hai. Direct rabtay ke liye Facebook (Shararti Sanp) ya TikTok (@Funnyvideos8zero4) par bhi message kar sakte hain.`;
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
